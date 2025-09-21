@@ -1,0 +1,589 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Number Properties — gentle intro</title>
+  <style>
+    :root{
+      --bg:#0b1020; /* deep navy */
+      --card:#121a33;
+      --ink:#eaf2ff;
+      --muted:#a9b8d6;
+      --accent:#7cc4ff;
+      --ok:#8ef6b1;
+      --warn:#ffd27c;
+      --bad:#ff9aa2;
+      --shadow:0 10px 30px rgba(0,0,0,.35);
+      --radius:18px;
+    }
+    html,body{margin:0;padding:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,Segoe UI,Roboto,Ubuntu,"Helvetica Neue",Arial,sans-serif;line-height:1.55}
+    a{color:var(--accent)}
+    header{padding:28px 16px 8px;position:sticky;top:0;background:linear-gradient(180deg,var(--bg),rgba(11,16,32,.85) 40%,rgba(11,16,32,.6) 100%);backdrop-filter:blur(6px);z-index:50}
+    .wrap{max-width:1100px;margin:0 auto;padding:0 14px}
+    h1{font-size:clamp(1.6rem,2.2vw,2.1rem);margin:.2rem 0 0.5rem}
+    .sub{color:var(--muted);font-size:.98rem}
+    nav{display:flex;gap:.6rem;flex-wrap:wrap;margin-top:10px}
+    nav a{padding:8px 12px;border:1px solid rgba(255,255,255,.12);border-radius:999px;text-decoration:none;color:var(--ink)}
+
+    main{padding:18px 0 60px}
+    section{margin:28px 0;padding:22px;background:var(--card);border-radius:var(--radius);box-shadow:var(--shadow)}
+    h2{margin:0 0 12px;font-size:1.3rem}
+    h3{margin:18px 0 8px;font-size:1.05rem;color:var(--accent)}
+    p{margin:.4rem 0;color:#dfe7ff}
+    .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
+    .pill{display:inline-block;padding:4px 10px;border-radius:999px;border:1px solid rgba(255,255,255,.15);margin:2px 6px 2px 0;font-size:.9rem;color:var(--muted)}
+    .card{background:#0f1630;border:1px solid rgba(255,255,255,.08);border-radius:16px;padding:14px}
+    .muted{color:var(--muted)}
+    .kbd{font-family:ui-monospace,Consolas,Menlo,monospace;background:#0a0f22;border:1px solid rgba(255,255,255,.12);padding:2px 6px;border-radius:6px}
+
+    .row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+    input[type="number"], input[type="text"], select{background:#0a0f22;color:var(--ink);border:1px solid rgba(255,255,255,.18);padding:10px;border-radius:10px;width:100%;box-sizing:border-box}
+    button{background:linear-gradient(180deg,#2a67ff,#3bb0ff);color:white;border:none;padding:10px 14px;border-radius:12px;cursor:pointer;box-shadow:0 8px 14px rgba(0,0,0,.3)}
+    button.secondary{background:#1a2344}
+    .tag{display:inline-block;padding:6px 10px;border-radius:999px;margin:2px 4px 2px 0;font-size:.86rem;border:1px solid rgba(255,255,255,.18)}
+    .tag.ok{background:rgba(142,246,177,.15);border-color:rgba(142,246,177,.35)}
+    .tag.warn{background:rgba(255,210,124,.12);border-color:rgba(255,210,124,.35)}
+    .tag.bad{background:rgba(255,154,162,.12);border-color:rgba(255,154,162,.35)}
+
+    .nl{height:70px;background:linear-gradient(180deg,#0a0f22,#0b1538);border:1px solid rgba(255,255,255,.1);border-radius:12px;position:relative;overflow:hidden}
+    .tick{position:absolute;bottom:0;height:16px;width:1px;background:#456}
+    .marker{position:absolute;top:8px;width:2px;height:36px;background:#fff}
+    .legend{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+
+    .endpoint{position:absolute;top:18px;width:16px;height:16px;border-radius:50%;border:2px solid #7cc4ff;background:transparent;transform:translateX(-50%)}
+    .endpoint.closed{background:#7cc4ff}
+    .bar{position:absolute;top:24px;height:8px;background:#7cc4ff33;border:1px solid #7cc4ff66;border-radius:6px}
+
+    .quiz .q{margin:8px 0 14px}
+    .quiz .opt{margin:6px 0;padding:8px 10px;border-radius:10px;border:1px solid rgba(255,255,255,.12);cursor:pointer}
+    .quiz .opt.correct{border-color:rgba(142,246,177,.7);background:rgba(142,246,177,.12)}
+    .quiz .opt.wrong{border-color:rgba(255,154,162,.6);background:rgba(255,154,162,.1)}
+    .score{font-weight:700}
+    footer{color:var(--muted);text-align:center;padding:40px 0 60px}
+    code{background:#0a0f22;border:1px solid rgba(255,255,255,.12);padding:2px 6px;border-radius:6px}
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap">
+      <h1>Number Properties — a gentle introduction</h1>
+      <div class="sub">For ages ~16+. Read the idea, see examples, then try a tiny interaction to test your understanding.
+      </div>
+      <nav aria-label="Section navigation">
+        <a href="#sets">Number sets</a>
+        <a href="#classify">Classify a number</a>
+        <a href="#parity">Even, odd, prime</a>
+        <a href="#factors">Factors & multiples</a>
+        <a href="#hcf-lcm">HCF & LCM</a>
+        <a href="#abs-ineq">Absolute value & inequalities</a>
+        <a href="#line">Number line</a>
+        <a href="#quiz">Quick quiz</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section id="sets">
+      <h2>1) The landscape of number sets</h2>
+      <p>Mathematicians group numbers by <em>what they are</em> and <em>how they behave</em>. You can imagine the sets like nesting dolls:</p>
+      <div class="grid">
+        <div class="card">
+          <h3>Naturals <span class="pill">ℕ</span></h3>
+          <p>Counting numbers. We’ll use ℕ = {1, 2, 3, …}. (Some books include 0. If they do, they will say so.)</p>
+          <p>Examples: 1, 7, 23</p>
+        </div>
+        <div class="card">
+          <h3>Integers <span class="pill">ℤ</span></h3>
+          <p>Whole numbers and their negatives (and 0): …, −3, −2, −1, 0, 1, 2, 3, …</p>
+          <p>Examples: −12, 0, 45</p>
+        </div>
+        <div class="card">
+          <h3>Rational <span class="pill">ℚ</span></h3>
+          <p>Numbers that can be written as a fraction <code>a/b</code> with integers a and b (b ≠ 0). Decimals that <em>terminate</em> or <em>repeat</em>.</p>
+          <p>Examples: 3/4, −2.5, 0.333…</p>
+        </div>
+        <div class="card">
+          <h3>Irrational</h3>
+          <p>Decimals that never end and never repeat. Cannot be written exactly as a simple fraction.</p>
+          <p>Examples: √2, π, <span class="kbd">0.1010010001…</span></p>
+        </div>
+        <div class="card">
+          <h3>Real numbers <span class="pill">ℝ</span></h3>
+          <p>All the points on the number line: every rational and every irrational.</p>
+          <p>Examples: −√2, 0, 5, 1.2, π</p>
+        </div>
+      </div>
+      <p class="muted">Rule of thumb: if a decimal stops or repeats, it’s <strong>rational</strong>. If it goes on forever without a pattern, it’s <strong>irrational</strong>.</p>
+    </section>
+
+    <section id="classify">
+      <h2>2) Classify a number</h2>
+      <p>Type a number (integer or decimal, or a simple fraction like <code>7/8</code>). We’ll tell you which sets it belongs to.</p>
+      <div class="grid">
+        <div class="card">
+          <label class="muted" for="numIn">Enter a value:</label>
+          <input id="numIn" type="text" placeholder="e.g. -3, 0.125, 7/8, 2.5" />
+          <div class="row" style="margin-top:10px">
+            <button id="classifyBtn">Classify</button>
+            <button class="secondary" id="clearClassify">Clear</button>
+          </div>
+          <div id="classifyOut" style="margin-top:10px"></div>
+        </div>
+        <div class="card">
+          <h3>Tips</h3>
+          <ul>
+            <li>Whole numbers (… −2, −1, 0, 1, 2 …) are <em>integers</em>.</li>
+            <li>Fractions of integers (like 7/8) are <em>rational</em>.</li>
+            <li>Decimals like 0.5 or 1.375 terminate ⇒ <em>rational</em>.</li>
+            <li>π and √2 are <em>irrational</em> (can’t be exactly fractioned).</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section id="parity">
+      <h2>3) Even, odd, and prime</h2>
+      <p><strong>Even</strong> numbers are multiples of 2 (… −4, −2, 0, 2, 4 …). <strong>Odd</strong> numbers are one more/less than a multiple of 2. A <strong>prime</strong> number (≥ 2) has exactly two positive factors: 1 and itself.</p>
+      <div class="grid">
+        <div class="card">
+          <label class="muted" for="parityIn">Integer:</label>
+          <input id="parityIn" type="number" step="1" placeholder="e.g. 37" />
+          <div class="row" style="margin-top:10px">
+            <button id="parityBtn">Check</button>
+            <button class="secondary" id="clearParity">Clear</button>
+          </div>
+          <div id="parityOut" style="margin-top:10px"></div>
+        </div>
+        <div class="card">
+          <h3>Notes</h3>
+          <p>0 is even. 1 is <em>not</em> prime. The smallest prime is 2 (also the only even prime!).</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="factors">
+      <h2>4) Factors and multiples</h2>
+      <p>A <strong>factor</strong> of <code>n</code> divides <code>n</code> exactly (no remainder). A <strong>multiple</strong> of <code>n</code> is found by <code>n × k</code> for integer <code>k</code>.</p>
+      <div class="grid">
+        <div class="card">
+          <label class="muted" for="facIn">Positive integer (≤ 100000):</label>
+          <input id="facIn" type="number" step="1" min="1" max="100000" placeholder="e.g. 84" />
+          <div class="row" style="margin-top:10px">
+            <button id="facBtn">List factors</button>
+            <button class="secondary" id="clearFactors">Clear</button>
+          </div>
+          <div id="facOut" style="margin-top:10px"></div>
+        </div>
+        <div class="card">
+          <h3>Examples</h3>
+          <p>Factors of 12 → 1, 2, 3, 4, 6, 12.</p>
+          <p>First five multiples of 7 → 7, 14, 21, 28, 35.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="hcf-lcm">
+      <h2>5) HCF and LCM</h2>
+      <p><strong>HCF</strong> (Highest Common Factor) is the greatest number dividing two integers. <strong>LCM</strong> (Least Common Multiple) is the smallest positive number that is a multiple of both.</p>
+      <div class="grid">
+        <div class="card">
+          <div class="row">
+            <div style="flex:1">
+              <label class="muted" for="hcfA">Integer A:</label>
+              <input id="hcfA" type="number" step="1" placeholder="e.g. 24" />
+            </div>
+            <div style="flex:1">
+              <label class="muted" for="hcfB">Integer B:</label>
+              <input id="hcfB" type="number" step="1" placeholder="e.g. 36" />
+            </div>
+          </div>
+          <div class="row" style="margin-top:10px">
+            <button id="hcfBtn">Compute HCF & LCM</button>
+            <button class="secondary" id="clearHcf">Clear</button>
+          </div>
+          <div id="hcfOut" style="margin-top:10px"></div>
+        </div>
+        <div class="card">
+          <h3>Why it matters</h3>
+          <p>HCF helps simplify fractions. LCM helps add fractions and solve problems about repeating cycles (e.g., traffic lights that flash every 12s and 18s sync every LCM(12,18)=36s).</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="abs-ineq">
+      <h2>6) Absolute value and inequalities</h2>
+      <p>The <strong>absolute value</strong> <code>|x|</code> is the distance from 0 on the number line. Distances are never negative: <code>|−5| = 5</code>.</p>
+      <div class="grid">
+        <div class="card">
+          <label class="muted" for="absIn">Any real number:</label>
+          <input id="absIn" type="text" placeholder="e.g. -4.2 or 7/5" />
+          <div class="row" style="margin-top:10px">
+            <button id="absBtn">Evaluate |x|</button>
+            <button class="secondary" id="clearAbs">Clear</button>
+          </div>
+          <div id="absOut" style="margin-top:10px"></div>
+        </div>
+        <div class="card">
+          <h3>Inequalities & intervals</h3>
+          <p>An <strong>inequality</strong> compares numbers: e.g., <code>a &lt; x ≤ b</code> means x is bigger than a but not bigger than b.</p>
+          <p>In <strong>interval notation</strong> we use brackets to show whether the endpoints are included:</p>
+          <ul>
+            <li><code>(a, b)</code> — open interval: all numbers strictly between a and b, excluding both a and b.</li>
+            <li><code>[a, b]</code> — closed interval: all numbers between a and b, including both a and b.</li>
+            <li><code>(a, b]</code> — half‑open interval: excludes a but includes b.</li>
+            <li><code>[a, b)</code> — half‑open interval: includes a but excludes b.</li>
+          </ul>
+          <p><strong>Parentheses ( )</strong> mean the endpoint is not included. <strong>Square brackets [ ]</strong> mean the endpoint is included.</p>
+          <p>Example: <code>(1, 9)</code> contains numbers like 1.5, 2, 5, 8.999 but not 1 or 9. <code>[1, 9]</code> contains everything from 1 up to 9, including both 1 and 9.</p>
+        </div>
+      </div>
+
+      <div class="card" style="margin-top:14px">
+        <h3>Interactive: open / closed interval</h3>
+        <div class="row">
+          <div style="flex:1;min-width:120px">
+            <label class="muted" for="leftBracket">Left bracket</label>
+            <select id="leftBracket"><option>(</option><option>[</option></select>
+          </div>
+          <div style="flex:1;min-width:120px">
+            <label class="muted" for="aVal">a (left endpoint)</label>
+            <input id="aVal" type="number" step="0.1" value="1" />
+          </div>
+          <div style="flex:1;min-width:120px">
+            <label class="muted" for="bVal">b (right endpoint)</label>
+            <input id="bVal" type="number" step="0.1" value="9" />
+          </div>
+          <div style="flex:1;min-width:120px">
+            <label class="muted" for="rightBracket">Right bracket</label>
+            <select id="rightBracket"><option>)</option><option>]</option></select>
+          </div>
+        </div>
+        <p class="muted" id="intervalText" style="margin-top:8px"></p>
+        <div class="nl" id="intervalNL" aria-label="interval number line"></div>
+      </div>
+    </section>
+
+    <section id="line">
+      <h2>7) Explore the number line</h2>
+      <p>Move the slider. We’ll mark the point and label common properties.</p>
+      <div class="card">
+        <input id="slider" type="range" min="-20" max="20" value="-3" step="1" style="width:100%" />
+        <div class="nl" id="nl"></div>
+        <div class="legend" id="legend"></div>
+      </div>
+    </section>
+
+    <section id="quiz" class="quiz">
+      <h2>8) Five‑question quick quiz</h2>
+      <div class="card">
+        <div id="quizBox"></div>
+        <div class="row" style="margin-top:10px">
+          <button id="newQuiz">New quiz</button>
+          <span id="quizScore" class="score"></span>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      Built as a single static page (HTML + CSS + JS). You can host this on GitHub Pages.
+    </footer>
+  </main>
+
+  <script>
+    // ---------- Helpers ----------
+    const isInt = (x)=> Number.isInteger(x);
+    const nearlyInt = (x)=> Math.abs(x - Math.round(x)) < 1e-12;
+
+    function parseNumberLike(s){
+      if(typeof s !== 'string') s = String(s ?? '');
+      s = s.trim();
+      if(!s) return {ok:false, reason:'Empty input'};
+      // simple fraction a/b
+      if(/^[+-]?\d+\s*\/\s*[+-]?\d+$/.test(s)){
+        const [a,b] = s.split('/').map(t=>parseInt(t,10));
+        if(b===0) return {ok:false, reason:'Division by zero'};
+        return {ok:true, value: a/b, repr:`${a}/${b}`};
+      }
+      // plain number
+      const v = Number(s);
+      if(Number.isNaN(v)) return {ok:false, reason:'Not a valid number'};
+      return {ok:true, value:v, repr:s};
+    }
+
+    function approxRational(x, tol=1e-12, maxDen=1000){
+      const sign = Math.sign(x)||1;
+      x = Math.abs(x);
+      let h1=1, k1=0, h=0, k=1, b = x;
+      for(let i=0;i<50;i++){
+        const a = Math.floor(b);
+        const t=h; h=a*h+h1; h1=t;
+        const t2=k; k=a*k+k1; k1=t2;
+        if(k>maxDen) break;
+        const frac = h/k;
+        if(Math.abs(x - frac) < tol) return {a:sign*h, b:k};
+        const rem = b - a;
+        if(rem===0) break;
+        b = 1/rem;
+      }
+      return null;
+    }
+
+    function classifySets(input){
+      const info = {raw:input, ok:false, sets:[], notes:[]};
+      const parsed = parseNumberLike(input);
+      if(!parsed.ok){ info.notes.push(parsed.reason); return info; }
+      const x = parsed.value;
+      info.ok = true;
+      info.value = x;
+      info.sets.push('Real (ℝ)');
+      if(nearlyInt(x)){
+        info.sets.push('Integer (ℤ)');
+        if(x>=1) info.sets.push('Natural (ℕ, 1,2,3,…)');
+      }
+      const fromFraction = /^[+-]?\d+\s*\/\s*[+-]?\d+$/.test(String(input).trim());
+      let rational = fromFraction;
+      if(!rational){
+        rational = approxRational(x, 1e-12, 1000) != null;
+      }
+      if(rational) info.sets.push('Rational (ℚ)'); else info.sets.push('Irrational');
+      return info;
+    }
+
+    function primeCheck(n){
+      n = Number(n);
+      if(!Number.isInteger(n) || n<2) return {prime:false, reason:n===1? '1 is not prime' : 'n<2 or not integer'};
+      if(n%2===0) return {prime:n===2};
+      if(n%3===0) return {prime:n===3};
+      const r = Math.floor(Math.sqrt(n));
+      for(let f=5; f<=r; f+=6){
+        if(n%f===0 || n%(f+2)===0) return {prime:false};
+      }
+      return {prime:true};
+    }
+
+    function listFactors(n){
+      n = Number(n);
+      if(!Number.isInteger(n) || n<1) return [];
+      const small=[], large=[];
+      const r = Math.floor(Math.sqrt(n));
+      for(let f=1; f<=r; f++){
+        if(n%f===0){ small.push(f); if(f!==n/f) large.push(n/f); }
+      }
+      return small.concat(large.reverse());
+    }
+
+    function gcd(a,b){ a=Math.abs(a); b=Math.abs(b); while(b){ const t=b; b=a%b; a=t;} return a; }
+    function lcm(a,b){ if(a===0||b===0) return 0; return Math.abs(a*b)/gcd(a,b); }
+
+    function tag(text, cls=''){ return `<span class="tag ${cls}">${text}</span>` }
+
+    // ---------- Classifier UI ----------
+    const cIn = document.getElementById('numIn');
+    const cOut = document.getElementById('classifyOut');
+    document.getElementById('classifyBtn').addEventListener('click',()=>{
+      const info = classifySets(cIn.value);
+      if(!info.ok){ cOut.innerHTML = tag('Error: '+info.notes.join(', '),'bad'); return; }
+      const extra = [];
+      if(nearlyInt(info.value)){
+        extra.push(info.value%2===0? 'Even' : 'Odd');
+        const pc = primeCheck(info.value);
+        if(pc.prime) extra.push('Prime');
+      }
+      cOut.innerHTML = `<div>${info.sets.map(s=>tag(s,'ok')).join(' ')} ${extra.map(e=>tag(e)).join(' ')}</div>`+
+        `<div class="muted" style="margin-top:6px">Value understood as <code>${info.value}</code>.</div>`;
+    });
+    document.getElementById('clearClassify').addEventListener('click',()=>{ cIn.value=''; cOut.innerHTML=''; });
+
+    // ---------- Parity / Prime UI ----------
+    const pIn = document.getElementById('parityIn');
+    const pOut = document.getElementById('parityOut');
+    document.getElementById('parityBtn').addEventListener('click',()=>{
+      const n = Number(pIn.value);
+      if(!Number.isInteger(n)) { pOut.innerHTML = tag('Please enter an integer.','warn'); return; }
+      const even = n%2===0;
+      const {prime} = primeCheck(n);
+      pOut.innerHTML = `${tag(even? 'Even':'Odd', 'ok')} ${prime? tag('Prime','ok'): tag('Composite or not prime','warn')}`;
+    });
+    document.getElementById('clearParity').addEventListener('click',()=>{ pIn.value=''; pOut.innerHTML=''; });
+
+    // ---------- Factors UI ----------
+    const fIn = document.getElementById('facIn');
+    const fOut = document.getElementById('facOut');
+    document.getElementById('facBtn').addEventListener('click',()=>{
+      const n = Number(fIn.value);
+      if(!Number.isInteger(n) || n<1) { fOut.innerHTML = tag('Enter a positive integer.','warn'); return; }
+      if(n>100000){ fOut.innerHTML = tag('Try ≤ 100000 to keep it quick.','warn'); return; }
+      const facs = listFactors(n);
+      fOut.innerHTML = `<div>Factors (${facs.length}):</div><div style="margin-top:6px">${facs.map(x=>tag(x)).join(' ')}</div>`;
+    });
+    document.getElementById('clearFactors').addEventListener('click',()=>{ fIn.value=''; fOut.innerHTML=''; });
+
+    // ---------- HCF / LCM UI ----------
+    const hA = document.getElementById('hcfA');
+    const hB = document.getElementById('hcfB');
+    const hOut = document.getElementById('hcfOut');
+    document.getElementById('hcfBtn').addEventListener('click',()=>{
+      const a = Number(hA.value), b = Number(hB.value);
+      if(!Number.isInteger(a) || !Number.isInteger(b)) { hOut.innerHTML = tag('Please enter two integers.','warn'); return; }
+      const g = gcd(a,b); const L = lcm(a,b);
+      hOut.innerHTML = `${tag('HCF: '+g,'ok')} ${tag('LCM: '+L,'ok')}`;
+    });
+    document.getElementById('clearHcf').addEventListener('click',()=>{ hA.value=''; hB.value=''; hOut.innerHTML=''; });
+
+    // ---------- Absolute value ----------
+    const aIn = document.getElementById('absIn');
+    const aOut = document.getElementById('absOut');
+    document.getElementById('absBtn').addEventListener('click',()=>{
+      const parsed = parseNumberLike(aIn.value);
+      if(!parsed.ok){ aOut.innerHTML = tag('Error: '+parsed.reason,'bad'); return; }
+      aOut.innerHTML = `${tag('|x| = '+ Math.abs(parsed.value),'ok')} <span class="muted">Distance from 0</span>`;
+    });
+    document.getElementById('clearAbs').addEventListener('click',()=>{ aIn.value=''; aOut.innerHTML=''; });
+
+    // ---------- Interval demo ----------
+    const intervalNL = document.getElementById('intervalNL');
+    const leftBracket = document.getElementById('leftBracket');
+    const rightBracket = document.getElementById('rightBracket');
+    const aVal = document.getElementById('aVal');
+    const bVal = document.getElementById('bVal');
+    const intervalText = document.getElementById('intervalText');
+
+    function drawInterval(){
+      // clear
+      intervalNL.innerHTML = '';
+      const w = intervalNL.clientWidth;
+      const minX = -20, maxX = 20;
+      const A = parseFloat(aVal.value);
+      const B = parseFloat(bVal.value);
+      const a = Math.min(A,B), b = Math.max(A,B);
+      const leftClosed = leftBracket.value === '[';
+      const rightClosed = rightBracket.value === ']';
+
+      // ticks
+      for(let i=minX;i<=maxX;i++){
+        const x = ((i-minX)/(maxX-minX))*w;
+        const t = document.createElement('div');
+        t.className='tick';
+        t.style.left = `${x}px`;
+        t.style.height = (i%5===0? 22: 12)+'px';
+        t.style.background = i===0? '#7cc4ff' : '#456';
+        intervalNL.appendChild(t);
+      }
+
+      // segment
+      const ax = ((a-minX)/(maxX-minX))*w;
+      const bx = ((b-minX)/(maxX-minX))*w;
+      const seg = document.createElement('div');
+      seg.className='bar';
+      seg.style.left = `${ax}px`;
+      seg.style.width = `${Math.max(0, bx-ax)}px`;
+      intervalNL.appendChild(seg);
+
+      // endpoints
+      const leftDot = document.createElement('div');
+      leftDot.className = 'endpoint'+(leftClosed? ' closed':'');
+      leftDot.style.left = `${ax}px`;
+      intervalNL.appendChild(leftDot);
+
+      const rightDot = document.createElement('div');
+      rightDot.className = 'endpoint'+(rightClosed? ' closed':'');
+      rightDot.style.left = `${bx}px`;
+      intervalNL.appendChild(rightDot);
+
+      // text like (a, b] with ordered a<=b
+      intervalText.textContent = `${leftClosed? '[':'('}${a}, ${b}${rightClosed? ']':')'}` + (A>B? '  (endpoints swapped to keep a ≤ b)' : '');
+    }
+
+    [leftBracket,rightBracket,aVal,bVal].forEach(el=>{
+      el.addEventListener('input', drawInterval);
+    });
+    window.addEventListener('resize', drawInterval);
+    // initial draw
+    drawInterval();
+
+    // ---------- Number line ----------
+    const slider = document.getElementById('slider');
+    const nl = document.getElementById('nl');
+    const legend = document.getElementById('legend');
+    function drawLine(){
+      nl.innerHTML='';
+      const w = nl.clientWidth; const h = nl.clientHeight;
+      for(let i=-20;i<=20;i++){
+        const x = ((i+20)/40)*w;
+        const t = document.createElement('div');
+        t.className='tick';
+        t.style.left = `${x}px`;
+        t.style.height = (i%5===0? 22: 12)+'px';
+        t.style.background = i===0? '#7cc4ff' : '#456';
+        nl.appendChild(t);
+      }
+      const v = Number(slider.value);
+      const pos = ((v+20)/40)*w;
+      const m = document.createElement('div');
+      m.className='marker';
+      m.style.left = `${pos}px`;
+      nl.appendChild(m);
+      legend.innerHTML = '';
+      const items = [];
+      items.push(tag(`x = ${v}`,'ok'));
+      items.push(tag(v%1===0? 'Integer':'Not integer'));
+      items.push(tag(v%2===0? 'Even':'Odd'));
+      const pc = primeCheck(v);
+      if(pc.prime) items.push(tag('Prime'));
+      legend.innerHTML = items.join(' ');
+    }
+    slider.addEventListener('input', drawLine);
+    window.addEventListener('resize', drawLine);
+    drawLine();
+
+    // ---------- Quiz ----------
+    const quizBox = document.getElementById('quizBox');
+    const quizScore = document.getElementById('quizScore');
+
+    function qBank(){
+      return [
+        {q:'Which set includes all others here?', opts:['Integers (ℤ)','Rationals (ℚ)','Reals (ℝ)','Naturals (ℕ)'], a:2},
+        {q:'0 is…', opts:['Odd','Even','Prime','Irrational'], a:1},
+        {q:'Which is irrational?', opts:['3/4','0.125','√2','0.5'], a:2},
+        {q:'HCF(24, 36) = ?', opts:['6','12','18','24'], a:1},
+        {q:'LCM(6, 8) = ?', opts:['12','18','24','48'], a:2},
+        {q:'|−7| equals', opts:['−7','0','7','depends'], a:2},
+        {q:'A prime has…', opts:['Only factor 1','Exactly two positive factors','No factors','Exactly three factors'], a:1},
+        {q:'Which is an integer?', opts:['2.5','−3','π','0.333…'], a:1},
+        {q:'Which decimal is certainly rational?', opts:['0.1010010001…','0.375','√3','π'], a:1},
+        {q:'First odd number?', opts:['1','2','3','0'], a:0}
+      ];
+    }
+
+    function shuffle(arr){ for(let i=arr.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [arr[i],arr[j]]=[arr[j],arr[i]];} return arr; }
+
+    function newQuiz(){
+      const bank = shuffle(qBank()).slice(0,5);
+      let score=0, answered=0;
+      quizScore.textContent = '';
+      quizBox.innerHTML = '';
+      bank.forEach((item, idx)=>{
+        const div = document.createElement('div');
+        div.className='q';
+        div.innerHTML = `<div><strong>Q${idx+1}.</strong> ${item.q}</div>` +
+          item.opts.map((o,i)=>`<div class=\"opt\" data-i=\"${i}\">${o}</div>`).join('');
+        quizBox.appendChild(div);
+        div.querySelectorAll('.opt').forEach(opt=>{
+          opt.addEventListener('click',()=>{
+            if(opt.classList.contains('correct')||opt.classList.contains('wrong')) return;
+            const i = Number(opt.getAttribute('data-i'));
+            if(i===item.a){ opt.classList.add('correct'); score++; }
+            else { opt.classList.add('wrong'); }
+            answered++;
+            if(answered===bank.length){ quizScore.textContent = `Score: ${score}/${bank.length}`; }
+          });
+        });
+      });
+    }
+
+    document.getElementById('newQuiz').addEventListener('click', newQuiz);
+    newQuiz();
+  </script>
+</body>
+</html>
